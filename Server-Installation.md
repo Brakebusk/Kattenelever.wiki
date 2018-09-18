@@ -39,7 +39,7 @@ SetEnv PYTHONIOENCODING utf8
 <Directory /var/www/html/>
 	RewriteEngine On
 	RewriteCond %{HTTPS} off
-	RewriteRule ^/?(.*) %{SERVER_NAME}/$1 [R,L]
+	RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
 </Directory>
 ```
 
