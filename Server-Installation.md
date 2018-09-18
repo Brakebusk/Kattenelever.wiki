@@ -31,6 +31,18 @@ SetEnv PYTHONIOENCODING utf8
     * Edit line under `<Directory />` to say: `Options FollowSymLinks Includes ExecCGI`
     * To prevent directory index edit line under `<Directory /var/www/>` to say: `Options -Indexes +FollowSymLinks`
 
+### Forcing HTTPS:
+1. First install and enable HTTPS support (Let's Encrypt)
+3. Enable mod_rewrite (create symlink for rewrite.load from mods-available to mods-enabled)
+2. Edit `/etc/apache2/apache2.conf`, add lines:
+```
+<Directory /var/www/html/>
+	RewriteEngine On
+	RewriteCond %{HTTPS} off
+	RewriteRule ^/?(.*) %{SERVER_NAME}/$1 [R,L]
+</Directory>
+```
+
 ## Other:
 ### Necessary Python modules:
 (If pip is not installed execute command: `apt-get install python3-pip`)
